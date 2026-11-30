@@ -1,8 +1,10 @@
-# unslop-rules
+# unslop
 
 One set of rules that tells an AI coding agent to stop writing clichéd prose and generic, vibecoded UI. The same rules come in three formats: a `SKILL.md` for Claude Code, a Cursor rule and an `AGENTS.md` section for Codex.
 
 The files are plain Markdown. There are no scripts to run and nothing to configure.
+
+Made by the team behind [unslop.tools](https://unslop.tools/). Not connected to other projects named unslop.
 
 | Agent | File | Where it goes |
 |---|---|---|
@@ -16,7 +18,7 @@ The files are plain Markdown. There are no scripts to run and nothing to configu
 
 ```bash
 mkdir -p ~/.claude/skills/unslop
-curl -fsSL https://raw.githubusercontent.com/roosehash/unslop-rules/main/skills/unslop/SKILL.md -o /tmp/unslop-skill.md &&
+curl -fsSL https://raw.githubusercontent.com/roosehash/unslop/main/skills/unslop/SKILL.md -o /tmp/unslop-skill.md &&
   mv -i /tmp/unslop-skill.md ~/.claude/skills/unslop/SKILL.md
 ```
 
@@ -26,7 +28,7 @@ If you already have a skill at that path, `mv -i` asks before overwriting it. St
 
 ```bash
 mkdir -p .cursor/rules
-curl -fsSL https://raw.githubusercontent.com/roosehash/unslop-rules/main/cursor/unslop.mdc -o /tmp/unslop.mdc &&
+curl -fsSL https://raw.githubusercontent.com/roosehash/unslop/main/cursor/unslop.mdc -o /tmp/unslop.mdc &&
   mv -i /tmp/unslop.mdc .cursor/rules/unslop.mdc
 ```
 
@@ -35,7 +37,7 @@ The rule sets `alwaysApply: true`, so Cursor adds it to every Agent chat in that
 **Codex**, from your repo root:
 
 ```bash
-rules="$(curl -fsSL https://raw.githubusercontent.com/roosehash/unslop-rules/main/codex/AGENTS.md)" &&
+rules="$(curl -fsSL https://raw.githubusercontent.com/roosehash/unslop/main/codex/AGENTS.md)" &&
   printf '\n\n%s\n' "$rules" >> AGENTS.md
 ```
 
